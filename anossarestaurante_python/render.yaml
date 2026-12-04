@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: a-nossa-restaurante
+    runtime: python
+    buildCommand: pip install -r requirements.txt && npm install --prefix frontend && npm run build --prefix frontend
+    startCommand: gunicorn app:app
+    healthCheckPath: /api/saude
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: ANOSSA_SEGREDO
+        generateValue: true
+      - key: ADMIN_SENHA
+        sync: false
